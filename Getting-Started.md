@@ -1,8 +1,7 @@
-# Getting Started
 ## Hardware setup
 <br>
 
-# Installing the board files
+## Installing the board files
 To install the board files:
 
 >copy *https://github.com/SundanceMultiprocessorTechnology/template/tree/main/board_files/BOARD_NAME*
