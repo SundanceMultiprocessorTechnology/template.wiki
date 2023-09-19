@@ -28,7 +28,7 @@ source ./*.tcl
 ```
 ### Building the kernel
 
-Petalinux 2022.2 was used.
+The kernel was built with Petalinux 2022.2.
 1. Open command prompt and source petalinux settings
 ```
 source <your_path>/petalinux/settings.sh
