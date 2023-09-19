@@ -1,4 +1,3 @@
-# Overview
 ## Description
 ## Pictures
 ## Block Diagram
