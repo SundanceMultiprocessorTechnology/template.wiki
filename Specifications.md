@@ -1,4 +1,3 @@
-# Specifications
 ## Configuration
 ### Mode Pins
 ### Switches
