@@ -1,0 +1,1 @@
+2023 (C) [Sundance Multiprocessor Technologies Ltd.](https://www.sundance.com/), All rights reserved
