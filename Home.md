@@ -3,6 +3,6 @@
 # [Getting Started](https://github.com/SundanceMultiprocessorTechnology/template/wiki/Getting-Started)
 # [BSP Design](https://github.com/SundanceMultiprocessorTechnology/template/wiki/BSP-Design)
 # [Revision History](https://github.com/SundanceMultiprocessorTechnology/template/wiki/Revision-History)
-# [Release](https://github.com/SundanceMultiprocessorTechnology/template/wiki/Release)
+# [Releases](https://github.com/SundanceMultiprocessorTechnology/template/wiki/Releases)
 # [References](https://github.com/SundanceMultiprocessorTechnology/template/wiki/References)
 
