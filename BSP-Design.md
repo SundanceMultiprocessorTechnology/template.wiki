@@ -20,11 +20,18 @@ The firmware was built with Vivado 2022.2.
 ## Vitis
 Baremetal software were built with Vitis 2022.2.
 
-FSBL:
+### FSBL:
 Add in _xfsbl_board.c_ -> _XFsbl_BoardInit_
 ```
 // Program the clock generator
 ```
+
+### Making the BOOT.bin
+1. In Vitis go to 
+*Xilinx -> Create Boot Image -> Zynq and Zynq Ultrascale*
+2. Select *Import from existing BIF file*
+3. Browse to <project_folder>/BSP/boot/output.bif
+4. Select *Create Image*
 <br>
 <br>
 
