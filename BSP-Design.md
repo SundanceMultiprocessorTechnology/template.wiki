@@ -91,3 +91,6 @@ Copy the following in _<your_project>\project-spec\meta-user\recipes-bsp\device-
 ```
 <br>
 <br>
+
+## Additional software
+Program clock generator
