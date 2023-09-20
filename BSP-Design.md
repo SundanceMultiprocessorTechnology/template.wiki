@@ -12,8 +12,9 @@ The firmware was built with Vivado 2022.2.
 5. Click "+" and add the PS (Zynq Ultrascale+ MPSoc)
 6. Click _Run Block Automation_ so the board preset are applied
 7. In _Sources_, right click the bd file and select _Create HDL Wrapper ..._
-8. Build the bitstream: _Flow Navigator_ -> _PROGRAM AND DEBUG_ -> _Generate Bitstream_
-9. Create hardware description file *.xsa: _File_ -> _Export_ -> _Export Hardware ..._
+8. Add constraints: _<project_folder>/BSP/firmware/*.xdc_ 
+9. Build the bitstream: _Flow Navigator_ -> _PROGRAM AND DEBUG_ -> _Generate Bitstream_
+10. Create hardware description file *.xsa: _File_ -> _Export_ -> _Export Hardware ..._
 <br>
 <br>
 
