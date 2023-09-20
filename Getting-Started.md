@@ -2,6 +2,7 @@
 <br>
 
 ## Installing the board files
+The board files should be installed before building the firmware.
 To install the board files:
 
 >copy *https://github.com/SundanceMultiprocessorTechnology/template/tree/main/board_files/BOARD_NAME*
@@ -9,49 +10,98 @@ to *<xilinx_installation_folder>/Vivado/2022.2/data/xhub/boards/Sundance*
 <br>
 
 ## Firmware and Software setup
-### Pre built
+Pre-built files can be used to quickly get the board up and running. 
+
+The hardware design and software can also be automatically generated using scripts.
+
+### Pre-built
+| File          | File extension | Location                          | Desciption                                                        |
+| ------------- | -------------- | --------------------------------- | ----------------------------------------------------------------- |
+| BIF File      | *.bif          | <project-folder>\BSP\boot         | File with description to generate BIN file                        |
+| BIN File      | *.bin          | <project-folder>\BSP\boot         | File to boot the board                                            |
+| BIT File      | *.bit          | <project-folder>\BSP\firmware     | File to configure the FPGA                                        |
+| HDF File      | *.xsa          | <project-folder>\BSP\firmware     | Hardware platform description file needed for Vitis and Petalinux |
+| software File | *.elf          | <project-folder>\BSP\software\bin | Software application for zynq ARM cores                           |
+
 ### Building the firmware
 The firmware was built with vivado 2022.2
 
-The board files should be installed before building the firmware.
+All the files necessary to rebuild the firmware are in the [firmware folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/firmware).
 
-All the files necessary to rebuild the firmware are in the firmware folder.
-
-The hardware design is automatically generated using scripts:
-
+To rebuild the firmware:
 1. Open Vivado
 
 2. In the tcl console type
 ```
-cd <your_path>/template/BSP/firmware
-source ./*.tcl
+> cd <your_path>/template/BSP/firmware
+> source ./*.tcl
 ```
+
 ### Building the kernel
 
 The kernel was built with Petalinux 2022.2.
+
+All the files necessary to rebuild the kernelare in the [petalinux folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/petalinux)
+
+To rebuild the kernel:
 1. Open command prompt and source petalinux settings
 ```
-source <your_path>/petalinux/settings.sh
+> source <your_path>/petalinux/settings.sh
 ```
 2. In you working directory create a petalinux project 
 ```
-petalinux-create -t project -s template/BSP/petalinux/*.bsp
+> petalinux-create -t project -s template/BSP/petalinux/*.bsp
 ```
 3. Build the project
 ```
-petalinux-build
+> petalinux-build
 ```
 4. Replace images/linux/zynqmp_fsbl.elf with template/BSP/software/bin/zynqmp_fsbl.elf as it contains some board configuration
 ```
-cp <your_path>/template/BSP/software/bin/zynqmp_fsbl.elf <your_path>/template/BSP/petalinux/images/linux/zynqmp_fsbl.elf
-```
-5. In JTAG mode, run petalinux:
-```
-petalinux-boot --jtag --fpga --u-boot --kernel --hw_server-url <your_ipaddr>:3121
+> cp <your_path>/template/BSP/software/bin/zynqmp_fsbl.elf <your_path>/template/BSP/petalinux/images/linux/zynqmp_fsbl.elf
 ```
 <br>
 
 ## Booting
-### QSPI
 ### JTAG
-### SD
+Make sure JTAG mode is selected.
+
+In petalinux:
+```
+> petalinux-boot --jtag --fpga --u-boot --kernel --hw_server-url <your_ipaddr>:3121
+```
+
+### QSPI
+**Programming the flash**
+
+The flash needs to be programmed only once. It can be reprogrammed if the BOOT.bin has changed.
+
+1. Select JTAG mode
+2. In Vitis go to 
+*Xilinx -> Program Flash*
+3. Use the following settings:
+
+|            |                                            |
+| ---------- | ------------------------------------------ |
+| Project    | your current project                       |
+| Connection | your JTAG connection                       |
+| Device     | Auto Detect                                |
+| Image File | <project_folder>/BSP/boot/BOOT.bin         |
+| Offset     |                                            |
+| Flash Type | qspi-x4-single                             |
+| Init File  | <project_folder>/BSP/software/bin/fsbl.elf |
+
+4. Select QSPI mode
+5. Turn the board off and on. The board boots in the serial console.
+
+
+### SD 
+1. Copy <project_folder>/BSP/boot/BOOT.bin to your SD card BOOT partition.
+2. Insert the SD card in the SD reader on the board.
+3. Select the SD boot mode
+4. Turn off and on the board. The board boots in the serial console. 
+
+
+### NAND
+### eMMC
+### USB
