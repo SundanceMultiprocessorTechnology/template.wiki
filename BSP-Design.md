@@ -76,5 +76,3 @@ SRC_URI += "file://mypatch.patch \
 ```
 <br>
 <br>
-
-## Testing
