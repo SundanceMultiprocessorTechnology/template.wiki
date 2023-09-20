@@ -74,3 +74,7 @@ SRC_URI += "file://mypatch.patch \
 ```
 > petalinux-build
 ```
+<br>
+<br>
+
+## Testing
