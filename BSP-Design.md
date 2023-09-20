@@ -40,15 +40,12 @@ The kernel was built with Petalinux 2022.2.
 ### Create the petalinux project
 ```
 > petalinux-create --name plnx --type project --template zynqMP
-> petalinux-config --get-hw-description *.xsa
 ```
 
-### Device tree
-Copy the following in _<your_project>\project-spec\meta-user\recipes-bsp\device-tree\files\system-user.dtsi_
+### Configure the petalinux project
 ```
-/include/ "system-conf.dtsi"
-/ {
-};
+> petalinux-config --get-hw-description *.xsa
+> petalinux-config
 ```
 
 ### Kernel configuration
@@ -56,6 +53,11 @@ Copy the following in _<your_project>\project-spec\meta-user\recipes-kernel\linu
 ```
 CONFIG_UIO=y
 CONFIG_SFP=y
+```
+
+alterntively select the kernel driver in the GUI
+```
+> petalinux-config -c kernel
 ```
 
 ### Kernel patches
@@ -68,6 +70,19 @@ KERNEL_FEATURES:append = " bsp.cfg"
 
 SRC_URI += "file://mypatch.patch \
             "
+```
+
+### Configure the rootfs
+```
+> petalinux-config -c rootfs
+```
+
+### Device tree
+Copy the following in _<your_project>\project-spec\meta-user\recipes-bsp\device-tree\files\system-user.dtsi_
+```
+/include/ "system-conf.dtsi"
+/ {
+};
 ```
 
 ### Rebuild the petalinux project
