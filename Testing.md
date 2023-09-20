@@ -1,0 +1,1 @@
+The tests for the different interface can be found in [<project_folder>/BSP/scripts](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/scripts)
