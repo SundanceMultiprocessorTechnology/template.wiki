@@ -15,13 +15,15 @@ Pre-built files can be used to quickly get the board up and running.
 The hardware design and software can also be automatically generated using scripts.
 
 ### Pre-built
-| File          | File extension | Location                          | Desciption                                                        |
-| ------------- | -------------- | --------------------------------- | ----------------------------------------------------------------- |
-| BIF File      | *.bif          | <project-folder>\BSP\boot         | File with description to generate BIN file                        |
-| BIN File      | *.bin          | <project-folder>\BSP\boot         | File to boot the board                                            |
-| BIT File      | *.bit          | <project-folder>\BSP\firmware     | File to configure the FPGA                                        |
-| HDF File      | *.xsa          | <project-folder>\BSP\firmware     | Hardware platform description file needed for Vitis and Petalinux |
-| software File | *.elf          | <project-folder>\BSP\software\bin | Software application for zynq ARM cores                           |
+| File             | File extension | Location                                    | Desciption                                                        |
+| ---------------- | -------------- | ------------------------------------------- | ----------------------------------------------------------------- |
+| BIF File         | *.bif          | <project-folder>\BSP\boot                   | File with description to generate BIN file                        |
+| BIN File         | *.bin          | <project-folder>\BSP\boot                   | File to boot the board                                            |
+| BIT File         | *.bit          | <project-folder>\BSP\firmware               | File to configure the FPGA                                        |
+| HDF File         | *.xsa          | <project-folder>\BSP\firmware               | Hardware platform description file needed for Vitis and Petalinux |
+| software File    | *.elf          | <project-folder>\BSP\software\bin           | Software application for zynq ARM cores                           |
+| boot script file | *.scr          | <project-folder>\BSP\petalinux\images\linux | Boot script file                                                  |
+| OS image file    | *.ub           | <project-folder>\BSP\petalinux\images\linux | Image with linux kernel                                           |
 
 ### Building the firmware
 The firmware was built with vivado 2022.2
@@ -96,7 +98,7 @@ The flash needs to be programmed only once. It can be reprogrammed if the BOOT.b
 
 
 ### SD 
-1. Copy <project_folder>/BSP/boot/BOOT.bin to your SD card BOOT partition.
+1. Copy <project_folder>/BSP/boot/BOOT.bin, <project_folder>/BSP/petalinux/images/linux/image.ub and <project_folder>/BSP/petalinux/images/linux/boot.scr to your SD card BOOT partition.
 2. Insert the SD card in the SD reader on the board.
 3. Select the SD boot mode
 4. Turn off and on the board. The board boots in the serial console. 
