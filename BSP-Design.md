@@ -19,15 +19,21 @@ The firmware was built with Vivado 2022.2.
 
 ## Vitis
 Baremetal software were built with Vitis 2022.2.
+
+FSBL:
+Add in _xfsbl_board.c_ -> _XFsbl_BoardInit_
+```
+// Program the clock generator
+```
 <br>
 <br>
 
 ## Petalinux
 The kernel was built with Petalinux 2022.2.
-### Rebuild the kernel
+### Create the petalinux project
 ```
-petalinux-create --name plnx --type project --template zynqMP
-petalinux-config --get-hw-description *.xsa
+> petalinux-create --name plnx --type project --template zynqMP
+> petalinux-config --get-hw-description *.xsa
 ```
 
 ### Device tree
@@ -46,6 +52,18 @@ CONFIG_SFP=y
 ```
 
 ### Kernel patches
+Add the following in _<your_project>\project-spec\meta-user\recipes-kernel\linux\linux-xlnx_%.bbappend_ 
 ```
-petalinux-build
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
+
+SRC_URI:append = " file://bsp.cfg"
+KERNEL_FEATURES:append = " bsp.cfg"
+
+SRC_URI += "file://mypatch.patch \
+            "
+```
+
+### Rebuild the petalinux project
+```
+> petalinux-build
 ```
