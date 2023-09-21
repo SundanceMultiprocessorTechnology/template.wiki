@@ -46,12 +46,17 @@ To rebuild the firmware:
 > cd <your_path>/template/BSP/2022.2/firmware
 > source ./*.tcl
 ```
+## Building the baremetal software
+The software was built with Vitis 2022.2.
+
+All the files necessary to rebuild the baremetal software are in the [software/baremetal folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/2022.2/software/baremetal).
+<br>
 
 ## Building the kernel
 
 The kernel was built with Petalinux 2022.2.
 
-All the files necessary to rebuild the kernelare in the [petalinux folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/2022.2/petalinux)
+All the files necessary to rebuild the kernel are in the [petalinux folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/2022.2/petalinux)
 
 To rebuild the kernel:
 1. Open command prompt and source petalinux settings
