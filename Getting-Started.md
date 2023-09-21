@@ -1,7 +1,7 @@
-## Hardware setup
+# Hardware setup
 <br>
 
-## Installing the board files
+# Installing the board files
 The board files should be installed before building the firmware.
 To install the board files:
 
@@ -9,12 +9,12 @@ To install the board files:
 to *<xilinx_installation_folder>/Vivado/2022.2/data/xhub/boards/Sundance*
 <br>
 
-## Firmware and Software setup
+# Firmware and Software setup
 Pre-built files can be used to quickly get the board up and running. 
 
 The hardware design and software can also be automatically generated using scripts.
 
-### Pre-built
+## Pre-built
 | File             | File extension | Location                                    | Desciption                                                        |
 | ---------------- | -------------- | ------------------------------------------- | ----------------------------------------------------------------- |
 | BIF File         | *.bif          | <project-folder>\BSP\boot                   | File with description to generate BIN file                        |
@@ -25,7 +25,7 @@ The hardware design and software can also be automatically generated using scrip
 | boot script file | *.scr          | <project-folder>\BSP\petalinux\images\linux | Boot script file                                                  |
 | OS image file    | *.ub           | <project-folder>\BSP\petalinux\images\linux | Image with linux kernel                                           |
 
-### Building the firmware
+## Building the firmware
 The firmware was built with vivado 2022.2
 
 All the files necessary to rebuild the firmware are in the [firmware folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/firmware).
@@ -39,7 +39,7 @@ To rebuild the firmware:
 > source ./*.tcl
 ```
 
-### Building the kernel
+## Building the kernel
 
 The kernel was built with Petalinux 2022.2.
 
@@ -64,8 +64,8 @@ To rebuild the kernel:
 ```
 <br>
 
-## Booting
-### JTAG
+# Booting
+## JTAG
 Make sure JTAG mode is selected.
 
 In petalinux:
@@ -73,7 +73,7 @@ In petalinux:
 > petalinux-boot --jtag --fpga --u-boot --kernel --hw_server-url <your_ipaddr>:3121
 ```
 
-### QSPI
+## QSPI
 **Programming the flash**
 
 The flash needs to be programmed only once. It can be reprogrammed if the BOOT.bin has changed.
@@ -97,13 +97,13 @@ The flash needs to be programmed only once. It can be reprogrammed if the BOOT.b
 5. Turn the board off and on. The board boots in the serial console.
 
 
-### SD 
+## SD 
 1. Copy <project_folder>/BSP/boot/BOOT.bin, <project_folder>/BSP/petalinux/images/linux/image.ub and <project_folder>/BSP/petalinux/images/linux/boot.scr to your SD card BOOT partition.
 2. Insert the SD card in the SD reader on the board.
 3. Select the SD boot mode
 4. Turn off and on the board. The board boots in the serial console. 
 
 
-### NAND
-### eMMC
-### USB
+## NAND
+## eMMC
+## USB
