@@ -4,6 +4,45 @@ The BSP design is based on Xilinx Design Flow
 The firmware was built with Vivado 2022.2.
 ## Block design
 ![image](https://github.com/SundanceMultiprocessorTechnology/template/assets/20087333/2d93f691-d873-491e-abba-0adf45ca88a7)
+## PS interfaces
+| Interface      | Note |
+| -------------- | ---- |
+| GPIO           |      |
+| QSPI           |      |
+| GEM            | EMIO |
+| USB            |      |
+| SD             |      |
+| NAND           |      |
+| SPI            |      |
+| CAN            | MIO  |
+| I2C            |      |
+| UART           | MIO  |
+| DDR controller |      |
+| PCIe           |      |
+| SATA           |      |
+| Display Port   |      | 
+
+## PL interfaces
+| Interface      | Note |
+| -------------- | ---- |
+| AXI GPIO       |      |
+| Uartlite       |      |
+
+## Constraints
+The constraint files are located here: 
+_<project_folder>/BSP/2022.2/firmware/*.xdc_ 
+```
+MGT clocks
+set_property PACKAGE_PIN Y5 [get_ports gtrefclk_in_0_clk_n]
+set_property PACKAGE_PIN Y6 [get_ports gtrefclk_in_0_clk_p]
+
+set_property PACKAGE_PIN v5 [get_ports gtrefclk_in_1_clk_n]
+set_property PACKAGE_PIN v6 [get_ports gtrefclk_in_1_clk_p]
+
+create_clock -name gtrefclk_in_0_clk -period 6.4 [get_ports gtrefclk_in_0_clk_p]
+create_clock -name gtrefclk_in_1_clk -period 6.4 [get_ports gtrefclk_in_1_clk_p]
+```
+
 ## Rebuild the vivado design
 1. Open _Vivado_
 2. Create a new project: _File_-> _Project_-> _New_
@@ -12,7 +51,7 @@ The firmware was built with Vivado 2022.2.
 5. Click "**+**" and add the PS (Zynq Ultrascale+ MPSoc)
 6. Click _Run Block Automation_ so the board preset are applied
 7. In _Sources_, right click the bd file and select _Create HDL Wrapper ..._
-8. Add constraints: _<project_folder>/BSP/firmware/*.xdc_ 
+8. Add constraints: _<project_folder>/BSP/2022.2/firmware/*.xdc_ 
 9. Build the bitstream: _Flow Navigator_ -> _PROGRAM AND DEBUG_ -> _Generate Bitstream_
 10. Create hardware description file *.xsa: _File_ -> _Export_ -> _Export Hardware ..._
 <br>
