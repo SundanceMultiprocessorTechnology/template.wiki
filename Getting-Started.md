@@ -25,25 +25,25 @@ The hardware design and software can also be automatically generated using scrip
 ## Pre-built
 | File             | File extension | Location                                    | Desciption                                                        |
 | ---------------- | -------------- | ------------------------------------------- | ----------------------------------------------------------------- |
-| BIF File         | *.bif          | <project-folder>\BSP\boot                   | File with description to generate BIN file                        |
-| BIN File         | *.bin          | <project-folder>\BSP\boot                   | File to boot the board                                            |
-| BIT File         | *.bit          | <project-folder>\BSP\firmware               | File to configure the FPGA                                        |
-| HDF File         | *.xsa          | <project-folder>\BSP\firmware               | Hardware platform description file needed for Vitis and Petalinux |
-| software File    | *.elf          | <project-folder>\BSP\software\bin           | Software application for zynq ARM cores                           |
-| boot script file | *.scr          | <project-folder>\BSP\petalinux\images\linux | Boot script file                                                  |
-| OS image file    | *.ub           | <project-folder>\BSP\petalinux\images\linux | Image with linux kernel                                           |
+| BIF File         | *.bif          | <project-folder>\BSP\2022.2\boot                   | File with description to generate BIN file                        |
+| BIN File         | *.bin          | <project-folder>\BSP\2022.2\boot                   | File to boot the board                                            |
+| BIT File         | *.bit          | <project-folder>\BSP\2022.2\firmware               | File to configure the FPGA                                        |
+| HDF File         | *.xsa          | <project-folder>\BSP\2022.2\firmware               | Hardware platform description file needed for Vitis and Petalinux |
+| software File    | *.elf          | <project-folder>\BSP\2022.2\software\bin           | Software application for zynq ARM cores                           |
+| boot script file | *.scr          | <project-folder>\BSP\2022.2\petalinux\images\linux | Boot script file                                                  |
+| OS image file    | *.ub           | <project-folder>\BSP\2022.2\petalinux\images\linux | Image with linux kernel                                           |
 
 ## Building the firmware
 The firmware was built with vivado 2022.2
 
-All the files necessary to rebuild the firmware are in the [firmware folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/firmware).
+All the files necessary to rebuild the firmware are in the [firmware folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/2022.2/firmware).
 
 To rebuild the firmware:
 1. Open Vivado
 
 2. In the tcl console type
 ```
-> cd <your_path>/template/BSP/firmware
+> cd <your_path>/template/BSP/2022.2/firmware
 > source ./*.tcl
 ```
 
@@ -51,7 +51,7 @@ To rebuild the firmware:
 
 The kernel was built with Petalinux 2022.2.
 
-All the files necessary to rebuild the kernelare in the [petalinux folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/petalinux)
+All the files necessary to rebuild the kernelare in the [petalinux folder](https://github.com/SundanceMultiprocessorTechnology/template/tree/main/BSP/2022.2/petalinux)
 
 To rebuild the kernel:
 1. Open command prompt and source petalinux settings
@@ -60,15 +60,15 @@ To rebuild the kernel:
 ```
 2. In you working directory create a petalinux project 
 ```
-> petalinux-create -t project -s template/BSP/petalinux/*.bsp
+> petalinux-create -t project -s template/BSP/2022.2/petalinux/*.bsp
 ```
 3. Build the project
 ```
 > petalinux-build
 ```
-4. Replace images/linux/zynqmp_fsbl.elf with template/BSP/software/bin/zynqmp_fsbl.elf as it contains some board configuration
+4. Replace images/linux/zynqmp_fsbl.elf with template/BSP/2022.2/software/bin/zynqmp_fsbl.elf as it contains some board configuration
 ```
-> cp <your_path>/template/BSP/software/bin/zynqmp_fsbl.elf <your_path>/template/BSP/petalinux/images/linux/zynqmp_fsbl.elf
+> cp <your_path>/template/BSP/software/bin/zynqmp_fsbl.elf <your_path>/template/BSP/2022.2/petalinux/images/linux/zynqmp_fsbl.elf
 ```
 <br>
 
@@ -91,22 +91,22 @@ The flash needs to be programmed only once. It can be reprogrammed if the BOOT.b
 *Xilinx -> Program Flash*
 3. Use the following settings:
 
-|            |                                            |
-| ---------- | ------------------------------------------ |
-| Project    | your current project                       |
-| Connection | your JTAG connection                       |
-| Device     | Auto Detect                                |
-| Image File | <project_folder>/BSP/boot/BOOT.bin         |
-| Offset     |                                            |
-| Flash Type | qspi-x4-single                             |
-| Init File  | <project_folder>/BSP/software/bin/fsbl.elf |
+|            |                                                   |
+| ---------- | ------------------------------------------------- |
+| Project    | your current project                              |
+| Connection | your JTAG connection                              |
+| Device     | Auto Detect                                       |
+| Image File | <project_folder>/BSP/2022.2/boot/BOOT.bin         |
+| Offset     |                                                   |
+| Flash Type | qspi-x4-single                                    |
+| Init File  | <project_folder>/BSP/2022.2/software/bin/fsbl.elf |
 
 4. Select QSPI mode
 5. Turn the board off and on. The board boots in the serial console.
 
 
 ## SD 
-1. Copy <project_folder>/BSP/boot/BOOT.bin, <project_folder>/BSP/petalinux/images/linux/image.ub and <project_folder>/BSP/petalinux/images/linux/boot.scr to your SD card BOOT partition.
+1. Copy <project_folder>/BSP/boot/BOOT.bin, <project_folder>/BSP/2022.2/petalinux/images/linux/image.ub and <project_folder>/BSP/2022.2/petalinux/images/linux/boot.scr to your SD card BOOT partition.
 2. Insert the SD card in the SD reader on the board.
 3. Select the SD boot mode
 4. Turn off and on the board. The board boots in the serial console. 
