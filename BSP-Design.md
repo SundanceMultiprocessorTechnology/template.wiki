@@ -60,11 +60,14 @@ create_clock -name gtrefclk_in_1_clk -period 6.4 [get_ports gtrefclk_in_1_clk_p]
 # Vitis
 Baremetal software were built with Vitis 2022.2.
 
-## FSBL:
+## FSBL
 Add in _xfsbl_board.c_ -> _XFsbl_BoardInit_
 ```
 // Program the clock generator
 ```
+
+## PMUFW
+Xilinx default PMU firmware
 
 ## Making the BOOT.bin
 1. In Vitis go to 
