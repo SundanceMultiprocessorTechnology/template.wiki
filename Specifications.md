@@ -1,5 +1,5 @@
-## Configuration
-### Mode Pins
+# Configuration
+## Mode Pins
 | Boot Mode      | Switch position | Mode Pins [3:0] |
 | -------------- | --------------- | --------------- |
 | PS JTAG        |       0         | 0000            |
@@ -14,20 +14,20 @@
 | PJTAG (MIO #1) |       9         | 1001            |
 | SD (3.0)       |       10        | 1110            |
 
-### Switches
+## Switches
 <br>
 
-## Embedded Peripherals
-### SPI
-### GPIO
-### I2C
+# Embedded Peripherals
+## SPI
+## GPIO
+## I2C
 <br>
 
-## On board Peripherals
-### DDR
-### QSPI
-### USB
-### Ethernet
-### EPROM
-### Programmable Clock Generator
-### LEDs
+# On board Peripherals
+## DDR
+## QSPI
+## USB
+## Ethernet
+## EPROM
+## Programmable Clock Generator
+## LEDs
