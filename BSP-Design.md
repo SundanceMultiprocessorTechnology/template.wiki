@@ -73,9 +73,14 @@ SRC_URI += "file://mypatch.patch \
             "
 ```
 
-## Configure the rootfs
+## Rootfs configuration
 ```
 > petalinux-config -c rootfs
+```
+
+## U-boot configuration
+```
+> petalinux-config -c u-boot
 ```
 
 ## Device tree
