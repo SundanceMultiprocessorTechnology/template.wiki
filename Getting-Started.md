@@ -1,4 +1,12 @@
+# Software requirement
+| Software  | Version |
+| --------- | ------- |
+| Vivado    | 2022.2  |
+| Vitis     | 2022.2  |
+| Petalinux | 2022.2  |
+
 # Hardware setup
+USB cable for JTAG 
 <br>
 
 # Installing the board files
