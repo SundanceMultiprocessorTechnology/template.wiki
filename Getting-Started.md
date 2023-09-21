@@ -66,9 +66,9 @@ To rebuild the kernel:
 ```
 > petalinux-build
 ```
-4. Replace images/linux/zynqmp_fsbl.elf with template/BSP/2022.2/software/bin/zynqmp_fsbl.elf as it contains some board configuration
+4. Replace _images/linux/zynqmp_fsbl.elf_ with _template/BSP/2022.2/software/bin/zynqmp_fsbl.elf_ as it contains some board configuration
 ```
-> cp <your_path>/template/BSP/software/bin/zynqmp_fsbl.elf <your_path>/template/BSP/2022.2/petalinux/images/linux/zynqmp_fsbl.elf
+> cp <your_path>/template/BSP/2022.2/software/bin/zynqmp_fsbl.elf <your_path>/template/BSP/2022.2/petalinux/images/linux/zynqmp_fsbl.elf
 ```
 <br>
 
@@ -106,7 +106,7 @@ The flash needs to be programmed only once. It can be reprogrammed if the BOOT.b
 
 
 ## SD 
-1. Copy <project_folder>/BSP/boot/BOOT.bin, <project_folder>/BSP/2022.2/petalinux/images/linux/image.ub and <project_folder>/BSP/2022.2/petalinux/images/linux/boot.scr to your SD card BOOT partition.
+1. Copy _<project_folder>/BSP/2022.2/boot/BOOT.bin_, _<project_folder>/BSP/2022.2/petalinux/images/linux/image.ub_ and _<project_folder>/BSP/2022.2/petalinux/images/linux/boot.scr_ to your SD card BOOT partition.
 2. Insert the SD card in the SD reader on the board.
 3. Select the SD boot mode
 4. Turn off and on the board. The board boots in the serial console. 
