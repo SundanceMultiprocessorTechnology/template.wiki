@@ -7,9 +7,9 @@ The firmware was built with Vivado 2022.2.
 ## Rebuild the vivado design
 1. Open _Vivado_
 2. Create a new project: _File_-> _Project_-> _New_
-3. In _Default Part_, _Boards_ tab, _Vendor_: sundance.com, select you board
+3. In _Default Part_ -> _Boards_ tab -> _Vendor_: sundance.com, select you board
 4. Create a block design: _Flow Navigator_ -> _IP INTEGRATOR_ -> _Create Block Design_
-5. Click "+" and add the PS (Zynq Ultrascale+ MPSoc)
+5. Click "**+**" and add the PS (Zynq Ultrascale+ MPSoc)
 6. Click _Run Block Automation_ so the board preset are applied
 7. In _Sources_, right click the bd file and select _Create HDL Wrapper ..._
 8. Add constraints: _<project_folder>/BSP/firmware/*.xdc_ 
@@ -31,7 +31,7 @@ Add in _xfsbl_board.c_ -> _XFsbl_BoardInit_
 1. In Vitis go to 
 *Xilinx -> Create Boot Image -> Zynq and Zynq Ultrascale*
 2. Select *Import from existing BIF file*
-3. Browse to <project_folder>/BSP/boot/output.bif
+3. Browse to *<project_folder>/BSP/2022.2/boot/output.bif*
 4. Select *Create Image*
 <br>
 <br>
