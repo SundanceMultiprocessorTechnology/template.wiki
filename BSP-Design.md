@@ -1,11 +1,10 @@
 The BSP design is based on Xilinx Design Flow
 
 # Vivado
-## test
 The firmware was built with Vivado 2022.2.
-### Block design
+## Block design
 ![image](https://github.com/SundanceMultiprocessorTechnology/template/assets/20087333/2d93f691-d873-491e-abba-0adf45ca88a7)
-### Rebuild the vivado design
+## Rebuild the vivado design
 1. Open _Vivado_
 2. Create a new project: _File_-> _Project_-> _New_
 3. In _Default Part_, _Boards_ tab, _Vendor_: sundance.com, select you board
@@ -19,16 +18,16 @@ The firmware was built with Vivado 2022.2.
 <br>
 <br>
 
-## Vitis
+# Vitis
 Baremetal software were built with Vitis 2022.2.
 
-### FSBL:
+## FSBL:
 Add in _xfsbl_board.c_ -> _XFsbl_BoardInit_
 ```
 // Program the clock generator
 ```
 
-### Making the BOOT.bin
+## Making the BOOT.bin
 1. In Vitis go to 
 *Xilinx -> Create Boot Image -> Zynq and Zynq Ultrascale*
 2. Select *Import from existing BIF file*
@@ -37,20 +36,20 @@ Add in _xfsbl_board.c_ -> _XFsbl_BoardInit_
 <br>
 <br>
 
-## Petalinux
+# Petalinux
 The kernel was built with Petalinux 2022.2.
-### Create the petalinux project
+## Create the petalinux project
 ```
 > petalinux-create --name plnx --type project --template zynqMP
 ```
 
-### Configure the petalinux project
+## Configure the petalinux project
 ```
 > petalinux-config --get-hw-description *.xsa
 > petalinux-config
 ```
 
-### Kernel configuration
+## Kernel configuration
 Copy the following in _<your_project>\project-spec\meta-user\recipes-kernel\linux\linux-xlnx\bsp.cfg_ 
 ```
 CONFIG_UIO=y
@@ -62,7 +61,7 @@ alterntively select the kernel driver in the GUI
 > petalinux-config -c kernel
 ```
 
-### Kernel patches
+## Kernel patches
 Add the following in _<your_project>\project-spec\meta-user\recipes-kernel\linux\linux-xlnx_%.bbappend_ 
 ```
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
@@ -74,12 +73,12 @@ SRC_URI += "file://mypatch.patch \
             "
 ```
 
-### Configure the rootfs
+## Configure the rootfs
 ```
 > petalinux-config -c rootfs
 ```
 
-### Device tree
+## Device tree
 Copy the following in _<your_project>\project-spec\meta-user\recipes-bsp\device-tree\files\system-user.dtsi_
 ```
 /include/ "system-conf.dtsi"
@@ -87,12 +86,12 @@ Copy the following in _<your_project>\project-spec\meta-user\recipes-bsp\device-
 };
 ```
 
-### Rebuild the petalinux project
+## Rebuild the petalinux project
 ```
 > petalinux-build
 ```
 <br>
 <br>
 
-## Additional software
+# Additional software
 Program clock generator
