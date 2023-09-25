@@ -13,7 +13,7 @@ USB cable for JTAG
 The board files should be installed before building the firmware.
 To install the board files:
 
->copy *https://github.com/SundanceMultiprocessorTechnology/template/tree/main/board_files/BOARD_NAME*
+>copy *<project_folder>/board_files/BOARD_NAME*
 to *<xilinx_installation_folder>/Vivado/2022.2/data/xhub/boards/Sundance*
 <br>
 
@@ -43,7 +43,7 @@ To rebuild the firmware:
 
 2. In the tcl console type
 ```
-> cd <your_path>/template/BSP/2022.2/firmware
+> cd <project_folder>/BSP/2022.2/firmware
 > source ./*.tcl
 ```
 ## Building the baremetal software
@@ -65,15 +65,15 @@ To rebuild the kernel:
 ```
 2. In you working directory create a petalinux project 
 ```
-> petalinux-create -t project -s template/BSP/2022.2/petalinux/*.bsp
+> petalinux-create -t project -s <project_folder>/BSP/2022.2/petalinux/*.bsp
 ```
 3. Build the project
 ```
 > petalinux-build
 ```
-4. Replace _images/linux/zynqmp_fsbl.elf_ with _template/BSP/2022.2/software/bin/zynqmp_fsbl.elf_ as it contains some board configuration
+4. Replace _images/linux/zynqmp_fsbl.elf_ with _<project_folder>/BSP/2022.2/software/bin/zynqmp_fsbl.elf_ as it contains some board configuration
 ```
-> cp <your_path>/template/BSP/2022.2/software/bin/zynqmp_fsbl.elf <your_path>/template/BSP/2022.2/petalinux/images/linux/zynqmp_fsbl.elf
+> cp <project_folder>/BSP/2022.2/software/bin/zynqmp_fsbl.elf <project_folder>/BSP/2022.2/petalinux/images/linux/zynqmp_fsbl.elf
 ```
 <br>
 
