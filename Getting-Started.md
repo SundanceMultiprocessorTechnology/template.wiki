@@ -23,15 +23,14 @@ Pre-built files can be used to quickly get the board up and running.
 The hardware design and software can also be automatically generated using scripts.
 
 ## Pre-built
-| File             | File extension | Location                                    | Desciption                                                        |
-| ---------------- | -------------- | ------------------------------------------- | ----------------------------------------------------------------- |
-| BIF File         | *.bif          | <project-folder>\BSP\2022.2\boot                   | File with description to generate BIN file                        |
-| BIN File         | *.bin          | <project-folder>\BSP\2022.2\boot                   | File to boot the board                                            |
-| BIT File         | *.bit          | <project-folder>\BSP\2022.2\firmware               | File to configure the FPGA                                        |
-| HDF File         | *.xsa          | <project-folder>\BSP\2022.2\firmware               | Hardware platform description file needed for Vitis and Petalinux |
-| software File    | *.elf          | <project-folder>\BSP\2022.2\software\bin           | Software application for zynq ARM cores                           |
-| boot script file | *.scr          | <project-folder>\BSP\2022.2\petalinux\images\linux | Boot script file                                                  |
-| OS image file    | *.ub           | <project-folder>\BSP\2022.2\petalinux\images\linux | Image with linux kernel                                           |
+| File             | File extension | Location                                                | Desciption                                                        |
+| ---------------- | -------------- | ------------------------------------------------------- | ----------------------------------------------------------------- |
+| BIN File         | *.bin          | <project-folder>\BSP\2022.2\prebuilt\boot               | File to boot the board                                            |
+| BIT File         | *.bit          | <project-folder>\BSP\2022.2\prebuilt\firmware           | File to configure the FPGA                                        |
+| HDF File         | *.xsa          | <project-folder>\BSP\2022.2\prebuilt\firmware           | Hardware platform description file needed for Vitis and Petalinux |
+| software File    | *.elf          | <project-folder>\BSP\2022.2\prebuilt\software\baremetal | Software application for zynq ARM cores                           |
+| boot script file | *.scr          | <project-folder>\BSP\2022.2\prebuilt\petalinux          | Boot script file                                                  |
+| OS image file    | *.ub           | <project-folder>\BSP\2022.2\prebuilt\petalinux          | Image with linux kernel                                           |
 
 ## Building the firmware
 The firmware was built with vivado 2022.2
@@ -46,6 +45,17 @@ To rebuild the firmware:
 > cd <project_folder>/BSP/2022.2/firmware
 > source ./*.tcl
 ```
+3. Then generate the bitstream: *Flow Navigator* -> *PROGRAM AND DEBUG* -> *Generate Bitstream*
+
+
+Alternatively:
+1. Open Vivado
+
+2. *File* -> *Project* -> *Open...* and browse to the *<project_folder>/BSP/2022.2/firmware/*.xpr*
+
+3. Then generate the bitstream: *Flow Navigator* -> *PROGRAM AND DEBUG* -> *Generate Bitstream*
+
+
 ## Building the baremetal software
 The software was built with Vitis 2022.2.
 
